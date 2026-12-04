@@ -1,0 +1,13 @@
+agents:
+  queue: "linux-medium"
+
+steps:
+  - label: ":eslint: Lint"
+    key: "lint"
+    command:
+      - "npm install --ignore-scripts --include=dev"
+      - "npm run lint"
+    plugins:
+      - docker#v5.12.0:
+          image: "node:22"
+          propagate-environment: true
