@@ -1,0 +1,8 @@
+steps:
+  - label: ":eslint: Lint"
+    key: "lint"
+    command:
+      - "npm install --ignore-scripts --include=dev"
+      - "npm run lint"
+    agents:
+      queue: "linux-small"
